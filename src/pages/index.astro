@@ -3,10 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { HERO_SUBTITLE, HERO_TITLE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { sortPostsDesc } from '../lib/posts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = sortPostsDesc(await getCollection('blog'));
 const latest = posts.slice(0, 3);
 
 // 首页软件库速览：取前 4 个，按 order 权重（过滤掉模板 / 说明文件）
